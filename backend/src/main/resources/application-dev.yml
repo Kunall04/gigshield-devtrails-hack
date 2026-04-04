@@ -1,0 +1,28 @@
+# src/main/resources/application-dev.yml
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update          # auto-create tables in dev
+    show-sql: true
+
+
+
+gigshield:
+  jwt:
+    secret: dev-only-secret-key-minimum-32-characters-long!!
+
+  ml:
+    base-url: http://localhost:5000
+
+  razorpay:
+    key-id: rzp_test_REPLACE_ME
+    key-secret: REPLACE_ME_SECRET
+    payout-account-id: ba_test_REPLACE_ME
+    webhook-secret: whsec_REPLACE_ME
+
+logging:
+  level:
+    com.gigshield: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql: TRACE
